@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechSolve — IT Service & Technology</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:400px">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header px-4 pt-4 pb-3">
+        <div>
+          <h5 class="modal-title">Welcome back 👋</h5>
+          <p style="font-size:12px;color:var(--muted);margin:2px 0 0;">Sign in to your TechSolve account</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 py-3">
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" placeholder="you@company.com"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" placeholder="••••••••"/>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe"/>
+            <label class="form-check-label" for="rememberMe" style="font-size:12px;">Remember me</label>
+          </div>
+          <a href="#" style="font-size:12px;color:var(--blue);text-decoration:none;">Forgot password?</a>
+        </div>
+        <button class="btn-primary-nav w-100 justify-content-center py-2" onclick="showToast('Login berhasil! Selamat datang kembali.')">
+          Sign In <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <p class="text-center mt-3" style="font-size:12px;color:var(--muted);">
+          Belum punya akun? <a href="#" style="color:var(--blue);font-weight:600;text-decoration:none;" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#getStartedModal">Daftar sekarang</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Get Started / Register Modal -->
+<div class="modal fade" id="getStartedModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:440px">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header px-4 pt-4 pb-3">
+        <div>
+          <h5 class="modal-title">Mulai Bersama TechSolve 🚀</h5>
+          <p style="font-size:12px;color:var(--muted);margin:2px 0 0;">Konsultasi gratis, tanpa komitmen</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 py-3">
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label">Nama Depan</label>
+            <input type="text" class="form-control" placeholder="Budi"/>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Nama Belakang</label>
+            <input type="text" class="form-control" placeholder="Santoso"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email Perusahaan</label>
+            <input type="email" class="form-control" placeholder="budi@perusahaan.com"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Nomor Telepon</label>
+            <input type="tel" class="form-control" placeholder="+62 812 3456 7890"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Layanan yang Diminati</label>
+            <select class="form-select">
+              <option value="" disabled selected>Pilih layanan...</option>
+              <option>Website Development</option>
+              <option>Mobile App Development</option>
+              <option>UI/UX Design</option>
+              <option>Graphics Design</option>
+              <option>IT Management</option>
+              <option>Cloud Solutions</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <button class="btn-primary-nav w-100 justify-content-center py-2" onclick="showToast('Terima kasih! Tim kami akan segera menghubungi Anda.')">
+              Kirim Permintaan <i class="bi bi-send ms-1"></i>
+            </button>
+          </div>
+        </div>
+        <p class="text-center mt-3" style="font-size:12px;color:var(--muted);">
+          Sudah punya akun? <a href="#" style="color:var(--blue);font-weight:600;text-decoration:none;" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">Masuk di sini</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Service Detail Modal (reused for all cards) -->
+<div class="modal fade" id="serviceModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:500px">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header px-4 pt-4 pb-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="svc-icon" id="modalIcon" style="margin:0;flex-shrink:0;"><i class="bi bi-display"></i></div>
+          <div>
+            <h5 class="modal-title" id="modalTitle">Website Development</h5>
+            <p style="font-size:12px;color:var(--muted);margin:0;" id="modalSub">Solusi web profesional untuk bisnis Anda</p>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 py-3">
+        <p style="font-size:13px;color:var(--muted);line-height:1.75;" id="modalDesc"></p>
+        <ul style="font-size:12.5px;color:#374151;line-height:2;padding-left:1rem;margin-top:12px;" id="modalFeatures"></ul>
+        <div class="d-flex gap-2 mt-4">
+          <button class="btn-primary-nav flex-fill justify-content-center py-2" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#getStartedModal">
+            Konsultasi Gratis <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+          <button class="btn-outline-nav" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:440px">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header px-4 pt-4 pb-3">
+        <div>
+          <h5 class="modal-title">Hubungi Kami</h5>
+          <p style="font-size:12px;color:var(--muted);margin:2px 0 0;">Kami siap membantu Anda 24/7</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 py-3">
+        <div class="mb-3">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-control" placeholder="Nama Anda"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" placeholder="email@perusahaan.com"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Topik</label>
+          <select class="form-select">
+            <option>Pertanyaan Layanan</option>
+            <option>Permintaan Penawaran</option>
+            <option>Dukungan Teknis</option>
+            <option>Kemitraan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Pesan</label>
+          <textarea class="form-control" rows="3" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+        </div>
+        <button class="btn-primary-nav w-100 justify-content-center py-2" onclick="showToast('Pesan terkirim! Kami akan membalas dalam 1×24 jam.')">
+          Kirim Pesan <i class="bi bi-send ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Portfolio / Privacy / Terms generic modal -->
+<div class="modal fade" id="infoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:480px">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header px-4 pt-4 pb-3">
+        <h5 class="modal-title" id="infoModalTitle">Info</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body px-4 py-3" id="infoModalBody" style="font-size:13px;color:var(--muted);line-height:1.75;"></div>
+      <div class="modal-footer px-4 pb-4 pt-0 border-0">
+        <button class="btn-outline-nav" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="ts-toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<header class="ts-navbar" id="home">
+  <div class="container">
+    <a class="brand" href="#home">
+      <div class="brand-icon"><i class="bi bi-hexagon-half"></i></div>
+      <span class="brand-name">Tech<span>Solve</span></span>
+    </a>
+
+    <ul class="nav-menu d-none d-lg-flex">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How We Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions d-none d-lg-flex">
+      <a href="#" class="btn-outline-nav" data-bs-toggle="modal" data-bs-target="#loginModal">Log In</a>
+      <a href="#" class="btn-primary-nav" data-bs-toggle="modal" data-bs-target="#getStartedModal">Get Started →</a>
+    </div>
+
+    <button class="d-lg-none btn btn-sm btn-light" data-bs-toggle="collapse" data-bs-target="#mobileNav">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="collapse bg-white border-bottom d-lg-none" id="mobileNav">
+  <div class="container py-3 d-flex flex-column gap-2">
+    <a href="#home"     class="text-decoration-none fw-bold"  style="font-size:13px;color:var(--blue);"   data-bs-toggle="collapse" data-bs-target="#mobileNav">Home</a>
+    <a href="#about"    class="text-decoration-none"          style="font-size:13px;color:#4b5563;"        data-bs-toggle="collapse" data-bs-target="#mobileNav">About Us</a>
+    <a href="#services" class="text-decoration-none"          style="font-size:13px;color:#4b5563;"        data-bs-toggle="collapse" data-bs-target="#mobileNav">Services</a>
+    <a href="#process"  class="text-decoration-none"          style="font-size:13px;color:#4b5563;"        data-bs-toggle="collapse" data-bs-target="#mobileNav">How We Work</a>
+    <a href="#contact"  class="text-decoration-none"          style="font-size:13px;color:#4b5563;"        data-bs-toggle="collapse" data-bs-target="#mobileNav">Contact</a>
+    <div class="d-flex gap-2 mt-1">
+      <a href="#" class="btn-outline-nav" data-bs-toggle="modal" data-bs-target="#loginModal">Log In</a>
+      <a href="#" class="btn-primary-nav" data-bs-toggle="modal" data-bs-target="#getStartedModal">Get Started →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-fade"></div>
+
+  <!-- GANTI src="..." dengan path foto hero kamu -->
+  <div class="hero-img">
+    <img src="asset/kerja 2.jpeg" alt="Tim TechSolve" id="heroPhoto"
+      onerror="this.style.display='none';document.getElementById('heroPh').style.display='flex'"/>
+    <div class="hero-img-fallback" id="heroPh">
+      <i class="bi bi-image"></i>
+      <span>Taruh foto hero di sini</span>
+    </div>
+  </div>
+
+  <div class="container hero-body">
+    <div class="row">
+      <div class="col-lg-5 col-md-8">
+        <p class="hero-sub fu">// Solusi IT Terpercaya untuk Bisnis Anda</p>
+        <h1 class="hero-h1 fu" style="transition-delay:.1s">
+          Kreativitas Bertemu<br>Teknologi yang<br>Mengubah Segalanya
+        </h1>
+        <p class="hero-p fu" style="transition-delay:.2s">
+          Kami hadir untuk membantu bisnis Anda berkembang di era digital dengan solusi teknologi
+          yang inovatif, andal, dan disesuaikan dengan kebutuhan Anda.
+        </p>
+        <div class="d-flex align-items-center gap-3 fu" style="transition-delay:.3s">
+          <a href="#services" class="btn-hero">Lihat Layanan <i class="bi bi-arrow-right"></i></a>
+          <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Semua Layanan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TICKER
+══════════════════════════════════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">IT Management</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Website Development</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">UX/UI Design</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Graphics Design</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Cloud Solutions</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Mobile Apps</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">IT Management</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Website Development</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">UX/UI Design</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Graphics Design</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Cloud Solutions</span><span class="ticker-sep">✳</span>
+    <span class="ticker-item">Mobile Apps</span><span class="ticker-sep">✳</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+<section class="about-sec" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Foto Grid -->
+      <div class="col-lg-5">
+        <div class="img-wrap pe-2">
+          <span class="spark" style="top:-12px;left:-12px;">✦</span>
+          <span class="spark" style="bottom:10px;left:-16px;font-size:14px;color:#93c5fd;">✦</span>
+
+          <!-- GANTI masing-masing src="..." dengan foto kamu -->
+          <div class="img-grid fu">
+            <div class="img-cell">
+              <img src="asset/tim kerja.jpeg" alt="Tim kami" onerror="this.style.display='none'"/>
+              
+            </div>
+            <div class="img-cell">
+              <img src="asset/kerja.jpeg" alt="Kantor" onerror="this.style.display='none'"/>
+              
+            </div>
+            <div class="img-cell">
+              <img src="asset/kerja1.jpeg" alt="Workshop" onerror="this.style.display='none'"/>
+              
+            </div>
+            <div class="img-cell">
+              <img src="asset/kerja2.jpeg" alt="Project" onerror="this.style.display='none'"/>
+              
+            </div>
+          </div>
+
+          <div class="about-badge">
+            <div class="star-row">★★★★★</div>
+            <span>BEST</span>
+            <span>AGENCY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teks -->
+      <div class="col-lg-7 fu">
+        <div class="sec-tag">Tentang Kami</div>
+        <h2 class="sec-title mb-3">
+          Mengubah <span class="accent">Ide Menjadi<br>Solusi Digital Nyata</span>
+        </h2>
+        <p class="about-desc mb-4">
+          TechSolve adalah perusahaan IT yang berdedikasi membantu bisnis bertransformasi secara digital.
+          Dengan tim yang berpengalaman di bidang pengembangan web, aplikasi mobile, desain, dan infrastruktur cloud,
+          kami memberikan solusi teknologi yang tepat sasaran dan berdampak nyata bagi pertumbuhan bisnis Anda.
+        </p>
+
+        <div class="d-flex align-items-stretch gap-4 mb-4">
+          <div class="stat-block">
+            <div class="val">150+</div>
+            <div class="lbl">Anggota Tim</div>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-block">
+            <div class="val">2000+</div>
+            <div class="lbl">Klien Puas</div>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-block">
+            <div class="val">99%</div>
+            <div class="lbl">Tingkat Kepuasan</div>
+          </div>
+        </div>
+
+        <div class="sig-name">Jenny Alexander</div>
+        <div class="sig-role">Jenny Alexander &bull; CEO & Co-Founder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SERVICES
+══════════════════════════════════════ -->
+<section class="services-sec" id="services">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-7">
+        <div class="sec-tag">Layanan Kami</div>
+        <h2 class="sec-title">
+          Layanan yang Kami Hadirkan<br>
+          <span class="accent">untuk Bisnis Anda</span>
+        </h2>
+      </div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+        <button class="btn btn-outline-secondary btn-sm px-4"
+          style="border-radius:6px;font-size:12px;font-weight:600;"
+          data-bs-toggle="modal" data-bs-target="#getStartedModal">
+          Konsultasi Gratis
+        </button>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6 fu">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-display"></i></div>
+          <h5>Website Development</h5>
+          <p>Kami membangun website profesional, cepat, dan responsif yang mencerminkan identitas bisnis Anda dan mengkonversi pengunjung menjadi pelanggan.</p>
+          <button class="svc-link" onclick="openService('Website Development','bi-display',
+            'Layanan pengembangan website kami mencakup seluruh proses dari desain hingga peluncuran. Kami menggunakan teknologi terkini untuk memastikan website Anda cepat, aman, dan mudah dikelola.',
+            ['Desain UI/UX custom sesuai brand','Frontend & backend development','Optimasi SEO dan performa','Integrasi payment gateway & API','Maintenance & support 24/7'])">
+            Lihat Detail <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6 fu" style="transition-delay:.07s">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-phone"></i></div>
+          <h5>Mobile App Development</h5>
+          <p>Jadikan bisnis Anda ada di genggaman pelanggan dengan aplikasi mobile iOS dan Android yang intuitif, cepat, dan berkualitas tinggi.</p>
+          <button class="svc-link" onclick="openService('Mobile App Development','bi-phone',
+            'Kami mengembangkan aplikasi mobile native dan cross-platform yang memberikan pengalaman pengguna terbaik. Dari ideasi hingga publikasi di App Store dan Google Play.',
+            ['Aplikasi iOS & Android native','React Native & Flutter cross-platform','UI/UX mobile-first design','Integrasi push notification & analytics','App Store optimization & submission'])">
+            Lihat Detail <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6 fu" style="transition-delay:.14s">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-vector-pen"></i></div>
+          <h5>UI/UX Design</h5>
+          <p>Desain yang tidak hanya indah, tetapi juga fungsional. Kami merancang pengalaman digital yang membuat pengguna betah dan mudah mencapai tujuannya.</p>
+          <button class="svc-link" onclick="openService('UI/UX Design','bi-vector-pen',
+            'Tim desainer kami menggabungkan estetika dengan prinsip usability untuk menghasilkan antarmuka yang mengkonversi. Setiap keputusan desain didasarkan pada riset pengguna.',
+            ['User research & persona building','Wireframing & prototyping interaktif','Desain sistem & design token','Usability testing & iterasi','Handoff ke developer dengan Figma'])">
+            Lihat Detail <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="col-lg-4 col-md-6 fu" style="transition-delay:.05s">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-palette"></i></div>
+          <h5>Graphics Design</h5>
+          <p>Identitas visual yang kuat adalah fondasi merek yang diingat. Kami menciptakan desain grafis yang konsisten, profesional, dan berkesan di benak audiens Anda.</p>
+          <button class="svc-link" onclick="openService('Graphics Design','bi-palette',
+            'Dari logo hingga materi pemasaran lengkap, tim kreatif kami memastikan visual brand Anda tampil konsisten dan profesional di semua platform.',
+            ['Brand identity & logo design','Social media creative content','Infografis & presentasi','Desain kemasan & print material','Brand guideline document'])">
+            Lihat Detail <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="col-lg-4 col-md-6 fu" style="transition-delay:.12s">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-server"></i></div>
+          <h5>IT Management</h5>
+          <p>Fokus pada bisnis inti Anda, biarkan kami yang mengelola infrastruktur IT. Kami memastikan sistem Anda selalu optimal, aman, dan bebas gangguan.</p>
+          <button class="svc-link" onclick="openService('IT Management','bi-server',
+            'Layanan managed IT kami memberikan ketenangan pikiran dengan memastikan seluruh ekosistem teknologi bisnis Anda berjalan lancar dan terlindungi dari ancaman siber.',
+            ['Network & server management','Cybersecurity monitoring 24/7','Backup & disaster recovery','Help desk & technical support','IT audit & compliance'])">
+            Lihat Detail <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="col-lg-4 col-md-6 fu" style="transition-delay:.19s">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+          <h5>Cloud Solutions</h5>
+          <p>Migrasikan bisnis Anda ke cloud dengan aman dan efisien. Kami merancang arsitektur cloud yang skalabel, hemat biaya, dan siap mendukung pertumbuhan Anda.</p>
+          <button class="svc-link" onclick="openService('Cloud Solutions','bi-cloud-arrow-up',
+            'Kami adalah mitra cloud tersertiﬁkasi yang membantu bisnis Anda memanfaatkan kekuatan AWS, Google Cloud, dan Azure untuk efisiensi dan skalabilitas maksimal.',
+            ['Cloud migration & architecture','AWS, GCP & Azure deployment','Auto-scaling & load balancing','Cloud cost optimization','DevOps & CI/CD pipeline'])">
+            Lihat Detail <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PROCESS
+══════════════════════════════════════ -->
+<section class="process-sec" id="process">
+  <div class="container">
+    <div class="process-box fu">
+      <div class="text-center mb-4">
+        <div class="sec-tag d-inline-flex">Cara Kerja Kami</div>
+        <h2 class="sec-title mt-1">Proses Kerja <span class="accent">yang Telah Terbukti</span></h2>
+      </div>
+
+      <div class="step-row">
+        <div class="step">
+          <div class="step-ic">
+            <i class="bi bi-chat-dots"></i>
+            <div class="step-num">01</div>
+          </div>
+          <h6>Konsultasi</h6>
+          <p>Kami mendengarkan kebutuhan dan tujuan bisnis Anda secara mendalam</p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-ic">
+            <i class="bi bi-lightbulb"></i>
+            <div class="step-num">02</div>
+          </div>
+          <h6>Strategi</h6>
+          <p>Merancang solusi dan roadmap teknologi yang tepat untuk bisnis Anda</p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-ic">
+            <i class="bi bi-code-slash"></i>
+            <div class="step-num">03</div>
+          </div>
+          <h6>Eksekusi</h6>
+          <p>Tim ahli kami mengerjakan proyek dengan metodologi Agile yang terstruktur</p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-ic">
+            <i class="bi bi-trophy"></i>
+            <div class="step-num">04</div>
+          </div>
+          <h6>Hasil Terbaik</h6>
+          <p>Peluncuran produk final disertai dukungan penuh pasca-rilis</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="row g-4 pb-4" style="border-bottom:1px solid rgba(255,255,255,.07)">
+
+      <!-- Brand -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="brand-icon"><i class="bi bi-hexagon-half"></i></div>
+          <span class="footer-brand-name">Tech<span>Solve</span></span>
+        </div>
+        <p class="footer-desc mb-3">
+          Kami menyediakan solusi IT inovatif yang membantu bisnis Anda tumbuh dan berkembang di era digital.
+          Kesuksesan Anda adalah prioritas kami.
+        </p>
+        <div class="d-flex gap-2">
+          <a href="https://facebook.com" target="_blank" class="social-btn"><i class="bi bi-facebook"></i></a>
+          <a href="https://twitter.com"  target="_blank" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://instagram.com" target="_blank" class="social-btn"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Services Links -->
+      <div class="col-6 col-lg-2 col-md-3">
+        <div class="fcol-title">Layanan</div>
+        <ul class="flinks">
+          <li><a href="#services" onclick="openService('Website Development','bi-display','Kami membangun website profesional yang mencerminkan bisnis Anda.',['Desain custom','SEO optimasi','Maintenance 24/7'])">Website Dev</a></li>
+          <li><a href="#services" onclick="openService('Mobile App Development','bi-phone','Aplikasi mobile iOS & Android yang mengutamakan pengalaman pengguna.',['iOS & Android native','Cross-platform','App Store submission'])">Mobile App</a></li>
+          <li><a href="#services" onclick="openService('UI/UX Design','bi-vector-pen','Desain antarmuka yang indah sekaligus fungsional berbasis riset pengguna.',['User research','Prototyping','Usability testing'])">UI/UX Design</a></li>
+          <li><a href="#services" onclick="openService('Graphics Design','bi-palette','Identitas visual profesional yang membuat brand Anda diingat audiens.',['Brand identity','Social media','Brand guideline'])">Graphics Design</a></li>
+          <li><a href="#services" onclick="openService('IT Management','bi-server','Pengelolaan infrastruktur IT menyeluruh agar bisnis Anda berjalan tanpa gangguan.',['Network management','Cybersecurity','Help desk 24/7'])">IT Management</a></li>
+          <li><a href="#services" onclick="openService('Cloud Solutions','bi-cloud-arrow-up','Migrasi dan pengelolaan cloud yang aman, skalabel, dan hemat biaya.',['Cloud migration','AWS & GCP','Cost optimization'])">Cloud Solutions</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-6 col-lg-2 col-md-3">
+        <div class="fcol-title">Navigasi</div>
+        <ul class="flinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#process">Cara Kerja</a></li>
+          <li><a href="#" data-bs-toggle="modal" data-bs-target="#getStartedModal">Mulai Proyek</a></li>
+          <li><a href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Hubungi Kami</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-4 col-md-6">
+        <div class="fcol-title">Kontak Kami</div>
+        <div class="d-flex align-items-start gap-2 mb-3">
+          <div class="fcontact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <span class="fcontact-label">Alamat</span>
+            <span class="fcontact-val">Jl. Sudirman No. 123, Jakarta Pusat 10220</span>
+          </div>
+        </div>
+        <div class="d-flex align-items-start gap-2 mb-3">
+          <div class="fcontact-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <span class="fcontact-label">Telepon</span>
+            <a href="tel:+62215551234" class="fcontact-val" style="color:#7a8fb5;text-decoration:none;">+62 21 5551 234</a>
+          </div>
+        </div>
+        <div class="d-flex align-items-start gap-2 mb-3">
+          <div class="fcontact-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <span class="fcontact-label">Email</span>
+            <a href="mailto:hello@techsolve.id" class="fcontact-val" style="color:#7a8fb5;text-decoration:none;">hello@techsolve.id</a>
+          </div>
+        </div>
+        <button class="btn-primary-nav mt-2" data-bs-toggle="modal" data-bs-target="#contactModal">
+          <i class="bi bi-send me-2"></i>Kirim Pesan
+        </button>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-box d-flex align-items-center justify-content-between gap-4 mt-4 flex-wrap">
+      <div>
+        <h5>Berlangganan Newsletter Kami</h5>
+        <p>Dapatkan tips teknologi terbaru dan update layanan langsung di inbox Anda.</p>
+      </div>
+      <div class="d-flex flex-shrink-0">
+        <input class="nl-input" type="email" id="nlEmail" placeholder="Masukkan email Anda"/>
+        <button class="nl-btn" onclick="subscribeNewsletter()">Subscribe →</button>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <p>© 2026 TechSolve. Seluruh hak cipta dilindungi.</p>
+      <div class="d-flex gap-4">
+        <a href="#" onclick="openInfo('Kebijakan Privasi','TechSolve berkomitmen melindungi data pribadi Anda. Semua informasi yang Anda berikan kepada kami digunakan semata-mata untuk keperluan layanan dan tidak akan dibagikan kepada pihak ketiga tanpa izin Anda. Kami menerapkan enkripsi SSL dan standar keamanan industri terkini untuk menjaga kerahasiaan data Anda.')">Kebijakan Privasi</a>
+        <a href="#" onclick="openInfo('Syarat & Ketentuan','Dengan menggunakan layanan TechSolve, Anda menyetujui syarat dan ketentuan yang berlaku. Kami berhak mengubah ketentuan ini sewaktu-waktu dengan pemberitahuan terlebih dahulu. Semua proyek dikerjakan berdasarkan kontrak tertulis yang disepakati kedua pihak.')">Syarat & Ketentuan</a>
+        <a href="#" onclick="openInfo('Kebijakan Cookie','Website TechSolve menggunakan cookie untuk meningkatkan pengalaman browsing Anda, menganalisis trafik, dan mempersonalisasi konten. Dengan melanjutkan penggunaan website ini, Anda menyetujui penggunaan cookie sesuai kebijakan privasi kami.')">Kebijakan Cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#home" id="btt"><i class="bi bi-chevron-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
